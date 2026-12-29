@@ -4,7 +4,7 @@ Backend & full-stack software engineer in Dublin focused on C#/.NET, Python, Typ
 
 - **Portfolio:** [nigel-guven.github.io](https://nigel-guven.github.io)
 - **LinkedIn:** [linkedin.com/in/nigel-guven-4728aa159](https://www.linkedin.com/in/nigel-guven-4728aa159/)
-- **Outside of code:** 2012 Toyota GT86 project car, distance running, and military history.
+- **Outside of code:** 2012 Toyota GT86 project car, distance running, and books about military history.
 
 ---
 
