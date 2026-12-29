@@ -1,0 +1,541 @@
+{
+  "additions": 6812830,
+  "commit_hours": [
+    15,
+    11,
+    6,
+    5,
+    3,
+    27,
+    22,
+    4,
+    1,
+    4,
+    4,
+    2,
+    1,
+    7,
+    13,
+    39,
+    9,
+    20,
+    6,
+    5,
+    13,
+    16,
+    14,
+    13
+  ],
+  "commit_weekdays": [
+    30,
+    54,
+    44,
+    30,
+    26,
+    30,
+    46
+  ],
+  "contributions": 1972,
+  "deletions": 3545681,
+  "forks": 0,
+  "generated_at_utc": "2026-12-29T17:57:16+00:00",
+  "languages": {
+    "AMPL": {
+      "color": "#E6EFBB",
+      "occurrences": 1,
+      "prop": 0.027712066304951842,
+      "size": 1717
+    },
+    "Assembly": {
+      "color": "#6E4C13",
+      "occurrences": 1,
+      "prop": 0.3400982301560543,
+      "size": 21072
+    },
+    "C": {
+      "color": "#555555",
+      "occurrences": 2,
+      "prop": 1.0537363919147908,
+      "size": 65288
+    },
+    "C#": {
+      "color": "#7355dd",
+      "occurrences": 14,
+      "prop": 6.74776709662602,
+      "size": 418082
+    },
+    "C++": {
+      "color": "#f34b7d",
+      "occurrences": 5,
+      "prop": 1.2531115550278193,
+      "size": 77641
+    },
+    "CSS": {
+      "color": "#663399",
+      "occurrences": 8,
+      "prop": 0.605356127489708,
+      "size": 37507
+    },
+    "Dockerfile": {
+      "color": "#384d54",
+      "occurrences": 4,
+      "prop": 0.031198266841859005,
+      "size": 1933
+    },
+    "Go": {
+      "color": "#00ADD8",
+      "occurrences": 1,
+      "prop": 0.32652464380633706,
+      "size": 20231
+    },
+    "Groovy": {
+      "color": "#4298b8",
+      "occurrences": 1,
+      "prop": 0.07057942105506954,
+      "size": 4373
+    },
+    "HCL": {
+      "color": "#844FBA",
+      "occurrences": 1,
+      "prop": 3.4484010847894004,
+      "size": 213658
+    },
+    "HLSL": {
+      "color": "#aace60",
+      "occurrences": 1,
+      "prop": 0.18462337010037513,
+      "size": 11439
+    },
+    "HTML": {
+      "color": "#e34c26",
+      "occurrences": 12,
+      "prop": 2.070754699470953,
+      "size": 128301
+    },
+    "Haskell": {
+      "color": "#5e5086",
+      "occurrences": 2,
+      "prop": 0.07913352422433248,
+      "size": 4903
+    },
+    "Java": {
+      "color": "#b07219",
+      "occurrences": 10,
+      "prop": 22.611173886033846,
+      "size": 1400956
+    },
+    "JavaScript": {
+      "color": "#f1e05a",
+      "occurrences": 10,
+      "prop": 2.098499045410506,
+      "size": 130020
+    },
+    "Lua": {
+      "color": "#000080",
+      "occurrences": 1,
+      "prop": 0.13010306725929924,
+      "size": 8061
+    },
+    "Open Policy Agent": {
+      "color": "#7d9199",
+      "occurrences": 1,
+      "prop": 0.002114316066364992,
+      "size": 131
+    },
+    "PHP": {
+      "color": "#4F5D95",
+      "occurrences": 1,
+      "prop": 0.023241336912714416,
+      "size": 1440
+    },
+    "PowerShell": {
+      "color": "#012456",
+      "occurrences": 2,
+      "prop": 0.14115884211013907,
+      "size": 8746
+    },
+    "Prolog": {
+      "color": "#74283c",
+      "occurrences": 1,
+      "prop": 0.008199027188652029,
+      "size": 508
+    },
+    "Python": {
+      "color": "#3572A5",
+      "occurrences": 19,
+      "prop": 49.32539598638251,
+      "size": 3056131
+    },
+    "Ruby": {
+      "color": "#701516",
+      "occurrences": 1,
+      "prop": 0.25709114977960273,
+      "size": 15929
+    },
+    "Shell": {
+      "color": "#89e051",
+      "occurrences": 6,
+      "prop": 0.5384888644137527,
+      "size": 33364
+    },
+    "TSQL": {
+      "color": "#e38c00",
+      "occurrences": 3,
+      "prop": 0.11533513442934529,
+      "size": 7146
+    },
+    "TypeScript": {
+      "color": "#3178c6",
+      "occurrences": 4,
+      "prop": 8.510202866205596,
+      "size": 527280
+    }
+  },
+  "name": "Nigel Guven",
+  "repos": [
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/MTW2HelperScripts",
+      "pushed_at": "2026-12-29T16:05:33Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/blue-parrot",
+      "pushed_at": "2026-12-17T14:25:54Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/UnityM2Ex",
+      "pushed_at": "2026-12-29T15:53:16Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/KingdomsGrandCampaign",
+      "pushed_at": "2026-11-20T20:47:02Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/MyAIRunningMate",
+      "pushed_at": "2026-12-29T17:18:47Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/WorldCup2026SimulatorGame",
+      "pushed_at": "2026-12-29T15:58:02Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Divide_and_ConquerV2",
+      "pushed_at": "2026-11-11T21:05:55Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Nigel-Guven",
+      "pushed_at": "2026-12-29T17:56:58Z",
+      "stars": 2
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/snore-stopper",
+      "pushed_at": "2026-08-25T14:08:59Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/WebPortfolio",
+      "pushed_at": "2026-08-13T05:46:28Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/GithubPersonalAccessTokenGenerator",
+      "pushed_at": "2024-10-21T23:08:23Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Theory-Learning",
+      "pushed_at": "2024-04-15T23:16:16Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/MagnaEuropaReloaded_HoI4Mod",
+      "pushed_at": "2026-04-29T12:35:49Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/DocosoftUserApi",
+      "pushed_at": "2026-05-21T13:09:26Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/docker-kubernetes-course",
+      "pushed_at": "2026-08-07T14:17:33Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/ArduinoTestRepo",
+      "pushed_at": "2026-07-12T14:36:19Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/nasa-bounce-api",
+      "pushed_at": "2026-04-07T18:37:03Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/MedievalNet",
+      "pushed_at": "2026-03-30T16:29:33Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/PythonDataStructures",
+      "pushed_at": "2026-01-10T19:49:57Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/ReactAnimalKingdom",
+      "pushed_at": "2025-11-14T11:07:56Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/KafkaCourse",
+      "pushed_at": "2025-08-01T23:36:27Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/MyTools",
+      "pushed_at": "2025-07-29T17:31:01Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/SportCentral",
+      "pushed_at": "2025-07-29T16:02:56Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/ElectoralCollegeGame",
+      "pushed_at": "2025-07-29T16:01:00Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/PremierLeagueTable",
+      "pushed_at": "2025-04-08T11:32:17Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/LordOfTheRings-TextBasedAdventure",
+      "pushed_at": "2025-04-06T18:34:48Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/WorldCupTwentySix",
+      "pushed_at": "2025-03-30T19:04:18Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Rugby",
+      "pushed_at": "2025-03-17T00:18:50Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/CarpoolingV2",
+      "pushed_at": "2025-03-01T16:31:30Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/TotalMedieval",
+      "pushed_at": "2025-01-03T13:30:20Z",
+      "stars": 1
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/MedievalTwoEditorTool",
+      "pushed_at": "2024-10-17T22:53:08Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/LetsGetCheckedLearning",
+      "pushed_at": "2024-08-06T08:42:55Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/FootballLeagueTable",
+      "pushed_at": "2023-06-03T00:52:22Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/RomanNumeralCalculator",
+      "pushed_at": "2023-04-19T19:56:13Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/CurrencyConverterMicroservice",
+      "pushed_at": "2022-12-31T05:33:59Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/SolidPrinciples",
+      "pushed_at": "2022-12-19T22:19:15Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/GT86PartAnalyzer",
+      "pushed_at": "2023-06-14T11:29:09Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/College-Course-Work",
+      "pushed_at": "2022-09-14T00:34:17Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Third-Year-Project",
+      "pushed_at": "2022-09-14T00:27:36Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Student-Attendance-Application",
+      "pushed_at": "2022-09-14T00:23:15Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Programming",
+      "pushed_at": "2022-09-14T00:11:52Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Final-Year-Project",
+      "pushed_at": "2022-09-14T15:44:25Z",
+      "stars": 1
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Eirloop",
+      "pushed_at": "2022-09-14T00:02:00Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/EtsyProject",
+      "pushed_at": "2022-09-13T23:30:13Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/PostmanVehicleProject",
+      "pushed_at": "2022-09-13T23:25:45Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Jenkins-CICD-Course",
+      "pushed_at": "2022-09-13T23:14:40Z",
+      "stars": 1
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "Nigel-Guven/Phone-Formatter",
+      "pushed_at": "2022-09-13T22:50:49Z",
+      "stars": 0
+    },
+    {
+      "forks": 0,
+      "is_shared": false,
+      "name_with_owner": "sunayanak/Eirloop",
+      "pushed_at": "2018-07-20T23:07:20Z",
+      "stars": 0
+    }
+  ],
+  "repos_count": 48,
+  "shared_repos_count": 0,
+  "solo_repos_count": 48,
+  "stars": 5,
+  "timezone": "Europe/Dublin",
+  "username": "Nigel-Guven",
+  "views_14d": 91,
+  "warnings": []
+}
