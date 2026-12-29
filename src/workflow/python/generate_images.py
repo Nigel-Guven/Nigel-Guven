@@ -425,71 +425,201 @@ async def collect_metrics(
     return metrics
 
 
-def render_overview(workflow_dir: Path, metrics: ProfileMetrics) -> None:
-    template_path = workflow_dir / "overview.svg"
-    if not template_path.exists():
-        return
-    template = template_path.read_text(encoding="utf-8")
-    lines_changed = metrics.additions + metrics.deletions
-
-    replacements = {
-        "{{ name }}": html.escape(metrics.name),
-        "{{ stars }}": f"{metrics.stars:,}",
-        "{{ forks }}": f"{metrics.forks:,}",
-        "{{ contributions }}": f"{metrics.contributions:,}",
-        "{{ lines_changed }}": f"{lines_changed:,}",
-        "{{ views }}": f"{metrics.views_14d:,}",
-        "{{ repos }}": f"{metrics.repos_count:,}",
-        "{{ solo_repos }}": f"{metrics.solo_repos_count:,}",
-        "{{ shared_repos }}": f"{metrics.shared_repos_count:,}",
+def _card_css() -> str:
+    """Shared styling for the generated profile SVG cards."""
+    return """
+    svg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
-    rendered = template
-    for token, value in replacements.items():
-        rendered = rendered.replace(token, value)
+    .card {
+      fill: #ffffff;
+      stroke: #d0d7de;
+      stroke-width: 1;
+    }
+    .title {
+      fill: #1f2328;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .muted {
+      fill: #656d76;
+      font-size: 11px;
+    }
+    .value {
+      fill: #1f2328;
+      font-size: 21px;
+      font-weight: 600;
+    }
+    .track {
+      fill: #eaeef2;
+    }
+    .separator {
+      stroke: #d0d7de;
+      stroke-opacity: 0.55;
+    }
+    @media (prefers-color-scheme: dark) {
+      .card {
+        fill: #0d1117;
+        stroke: #30363d;
+      }
+      .title, .value {
+        fill: #e6edf3;
+      }
+      .muted {
+        fill: #8b949e;
+      }
+      .track {
+        fill: #21262d;
+      }
+      .separator {
+        stroke: #30363d;
+      }
+    }
+    @keyframes growX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .anim-bar-x {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation: growX 0.7s ease-out forwards;
+    }
+    """
 
-    out_path = workflow_dir / "generated" / "overview.svg"
-    out_path.write_text(rendered, encoding="utf-8")
+
+def render_overview(workflow_dir: Path, metrics: ProfileMetrics) -> None:
+    """Render the overview card directly; no external SVG template is required."""
+    stats = [
+        ("Stars", metrics.stars),
+        ("Forks", metrics.forks),
+        ("Contributions", metrics.contributions),
+        ("Lines Changed", metrics.additions + metrics.deletions),
+        ("Views · 14 Days", metrics.views_14d),
+        ("Repositories", metrics.repos_count),
+        ("Solo Repos", metrics.solo_repos_count),
+        ("Shared Repos", metrics.shared_repos_count),
+    ]
+
+    cells: List[str] = []
+    columns = 4
+    cell_width = 101
+    start_x = 24
+    first_row_y = 91
+    second_row_y = 158
+
+    for idx, (label, raw_value) in enumerate(stats):
+        row = idx // columns
+        col = idx % columns
+        x = start_x + col * cell_width
+        value_y = first_row_y if row == 0 else second_row_y
+        label_y = value_y - 25
+        value = f"{int(raw_value):,}"
+        cells.append(
+            f'<text class="muted" x="{x}" y="{label_y}">{html.escape(label)}</text>'
+            f'<text class="value" x="{x}" y="{value_y}">{value}</text>'
+        )
+
+    separators = [
+        f'<line class="separator" x1="{start_x + i * cell_width - 12}" y1="54" '
+        f'x2="{start_x + i * cell_width - 12}" y2="181"/>'
+        for i in range(1, columns)
+    ]
+    separators.append('<line class="separator" x1="24" y1="119" x2="428" y2="119"/>')
+
+    display_name = html.escape(metrics.name or metrics.username)
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="452" height="206" viewBox="0 0 452 206" role="img" aria-label="GitHub profile overview">
+  <style>{_card_css()}</style>
+  <rect class="card" x="0.5" y="0.5" width="451" height="205" rx="8"/>
+  <text class="title" x="24" y="28">GitHub Overview</text>
+  <text class="muted" x="428" y="28" text-anchor="end">{display_name}</text>
+  {"".join(separators)}
+  {"".join(cells)}
+</svg>
+"""
+    out_dir = workflow_dir / "generated"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "overview.svg").write_text(svg, encoding="utf-8")
 
 
 def render_languages(workflow_dir: Path, metrics: ProfileMetrics) -> None:
-    template_path = workflow_dir / "languages.svg"
-    if not template_path.exists():
-        return
-    template = template_path.read_text(encoding="utf-8")
-
+    """Render the language distribution card directly as native SVG elements."""
     sorted_langs = sorted(
         metrics.languages.items(),
         key=lambda item: item[1].size,
         reverse=True,
     )
-    progress_parts: List[str] = []
-    list_parts: List[str] = []
-    delay_ms = 150
+    total_languages = len(sorted_langs)
+
+    bar_x = 24
+    bar_y = 53
+    bar_width = 404
+    bar_height = 12
+    segments: List[str] = []
+    cursor_x = float(bar_x)
 
     for idx, (lang, stat) in enumerate(sorted_langs):
+        # Calculate widths from the underlying byte counts to avoid cumulative
+        # percentage-rounding gaps. The final segment closes the full bar.
+        if idx == len(sorted_langs) - 1:
+            segment_width = max(0.0, bar_x + bar_width - cursor_x)
+        else:
+            total_size = sum(item.size for _, item in sorted_langs)
+            segment_width = (stat.size / total_size * bar_width) if total_size else 0.0
         color = safe_color(stat.color)
-        escaped_lang = html.escape(lang)
-        progress_parts.append(
-            f'<span style="background-color: {color};'
-            f'width: {stat.prop:0.3f}%;" class="progress-item"></span>'
+        if segment_width > 0:
+            segments.append(
+                f'<rect class="anim-bar-x" x="{cursor_x:.2f}" y="{bar_y}" '
+                f'width="{segment_width:.2f}" height="{bar_height}" fill="{color}" '
+                f'style="animation-delay:{idx * 35}ms">'
+                f'<title>{html.escape(lang)} — {stat.prop:.2f}%</title></rect>'
+            )
+        cursor_x += segment_width
+
+    # Show the six largest languages and combine the remainder into an Other row.
+    visible_langs = sorted_langs[:6]
+    remainder = sorted_langs[6:]
+    legend_items: List[Tuple[str, float, str]] = [
+        (lang, stat.prop, safe_color(stat.color)) for lang, stat in visible_langs
+    ]
+    if remainder:
+        other_pct = sum(stat.prop for _, stat in remainder)
+        legend_items.append((f"Other ({len(remainder)})", other_pct, "#8c959f"))
+
+    legend: List[str] = []
+    row_gap = 29
+    for idx, (lang, percentage, color) in enumerate(legend_items):
+        col = idx // 4
+        row = idx % 4
+        x = 24 + col * 205
+        y = 91 + row * row_gap
+        full_lang = html.escape(lang)
+        short_lang = lang if len(lang) <= 19 else lang[:18] + "…"
+        legend.append(
+            f'<circle cx="{x + 4}" cy="{y - 4}" r="4" fill="{color}"/>'
+            f'<text class="muted" x="{x + 15}" y="{y}" '
+            f'title="{full_lang}">{html.escape(short_lang)}</text>'
+            f'<text class="value" x="{x + 181}" y="{y}" '
+            f'text-anchor="end" style="font-size:11px">{percentage:.1f}%</text>'
         )
-        list_parts.append(
-            f'\n<li style="animation-delay: {idx * delay_ms}ms;">'
-            f'<svg xmlns="http://www.w3.org/2000/svg" class="octicon" '
-            f'style="fill:{color};" viewBox="0 0 16 16" width="16" height="16">'
-            f'<path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"></path>'
-            f'</svg>'
-            f'<span class="lang">{escaped_lang}</span>'
-            f'<span class="percent">{stat.prop:0.2f}%</span>'
-            f'</li>'
-        )
 
-    rendered = template.replace("{{ progress }}", "".join(progress_parts))
-    rendered = rendered.replace("{{ lang_list }}", "".join(list_parts))
+    if not sorted_langs:
+        legend_content = '<text class="muted" x="24" y="104">No language data available</text>'
+    else:
+        legend_content = "".join(legend)
 
-    out_path = workflow_dir / "generated" / "languages.svg"
-    out_path.write_text(rendered, encoding="utf-8")
-
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="452" height="206" viewBox="0 0 452 206" role="img" aria-label="Programming language breakdown">
+  <style>{_card_css()}</style>
+  <rect class="card" x="0.5" y="0.5" width="451" height="205" rx="8"/>
+  <text class="title" x="24" y="28">Top Languages</text>
+  <text class="muted" x="428" y="28" text-anchor="end">{total_languages} languages</text>
+  <rect class="track" x="{bar_x}" y="{bar_y}" width="{bar_width}" height="{bar_height}" rx="6"/>
+  {"".join(segments)}
+  {legend_content}
+</svg>
+"""
+    out_dir = workflow_dir / "generated"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "languages.svg").write_text(svg, encoding="utf-8")
 
 def write_metrics_snapshot(workflow_dir: Path, metrics: ProfileMetrics) -> None:
     out_dir = workflow_dir / "generated"
