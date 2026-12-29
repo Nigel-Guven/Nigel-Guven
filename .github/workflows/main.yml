@@ -1,66 +1,70 @@
-# This is a workflow to generate user statistics on my README document
+name: Generate Statistics and SVG Cards
 
-name: Generate Statistics
-
-# Controls when the action will run. Triggers the workflow on push events
 on:
   push:
-    branches: [ master ]
+    branches: [main, master]
+    paths-ignore:
+      - "src/workflow/generated/**"
+      - "README.md"
   schedule:
     - cron: "5 0 * * *"
-  workflow_dispatch:
+  workflow_dispatch: {}
 
-# A workflow run is made up of one or more jobs that can run sequentially or in
-# parallel
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
 
-    # Sequence of tasks that will be executed as part of the job
     steps:
-    # Checks-out repository under $GITHUB_WORKSPACE, so the job can access it
-    - uses: actions/checkout@v2
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
-    # Run using Python 3.8 for consistency and aiohttp
-    - name: Set up Python 3.8
-      uses: actions/setup-python@v2
-      with:
-        python-version: '3.8'
-        architecture: 'x64'
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          architecture: "x64"
+          cache: "pip"
+          cache-dependency-path: "src/workflow/requirements.txt"
 
-    # Cache dependencies. From:
-    # https://github.com/actions/cache/blob/master/examples.md#python---pip
-    - uses: actions/cache@v4
-      with:
-        path: ~/.cache/pip
-        key: ${{ runner.os }}-pip-${{ hashFiles('**/src/workflow/requirements.txt') }}
-        restore-keys: |
-          ${{ runner.os }}-pip-
-    # Install dependencies with `pip`
-    - name: Install requirements
-      run: |
-        python3 -m pip install --upgrade pip setuptools wheel
-        python3 -m pip install -r src/workflow/requirements.txt
-    # Generate all statistics images
-    - name: Generate images
-      run: |
-        python3 --version
-        python3 src/workflow/python/generate_images.py
-      env:
-        ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        EXCLUDED: ${{ secrets.EXCLUDED }}
-        EXCLUDED_LANGS: ${{ secrets.EXCLUDED_LANGS }}
-        EXCLUDE_FORKED_REPOS: false
+      - name: Install requirements
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r src/workflow/requirements.txt
 
-    # Commits all changed files to the repository
-    - name: Commit to the repo
-      run: |
-        git config --global user.name "Nigel-Guven"
-        git config --global user.email "nigelguven@gmail.com"
-        git add .
-        # "echo" returns true so the build succeeds, even if no changed files
-        git commit -m 'Update generated files' || echo
-        git push
+      - name: Generate statistics and SVG cards
+        run: |
+          python3 --version
+          python3 src/workflow/python/generate_images.py
+          python3 src/workflow/python/render_extra_svgs.py
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXCLUDED: ${{ secrets.EXCLUDED }}
+          EXCLUDED_LANGS: ${{ secrets.EXCLUDED_LANGS }}
+          SHARED_REPOS: ${{ vars.SHARED_REPOS }}
+          COMMIT_TZ: "Europe/Dublin"
+          EXCLUDE_FORKED_REPOS: "false"
+
+      - name: Commit and push updated artifacts
+        run: |
+          git config user.name "Nigel-Guven"
+          git config user.email "nigelguven@gmail.com"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to generated files."
+            exit 0
+          fi
+
+          git commit -m "chore: update generated profile statistics"
+          git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)"
+          git push
