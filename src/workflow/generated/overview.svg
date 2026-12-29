@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="452" height="206" viewBox="0 0 452 206" role="img" aria-label="GitHub profile overview">
+  <style>
+    svg {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .card {
+      fill: #ffffff;
+      stroke: #d0d7de;
+      stroke-width: 1;
+    }
+    .title {
+      fill: #1f2328;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .muted {
+      fill: #656d76;
+      font-size: 11px;
+    }
+    .value {
+      fill: #1f2328;
+      font-size: 21px;
+      font-weight: 600;
+    }
+    .track {
+      fill: #eaeef2;
+    }
+    .separator {
+      stroke: #d0d7de;
+      stroke-opacity: 0.55;
+    }
+    @media (prefers-color-scheme: dark) {
+      .card {
+        fill: #0d1117;
+        stroke: #30363d;
+      }
+      .title, .value {
+        fill: #e6edf3;
+      }
+      .muted {
+        fill: #8b949e;
+      }
+      .track {
+        fill: #21262d;
+      }
+      .separator {
+        stroke: #30363d;
+      }
+    }
+    @keyframes growX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .anim-bar-x {
+      transform-box: fill-box;
+      transform-origin: left;
+      animation: growX 0.7s ease-out forwards;
+    }
+    </style>
+  <rect class="card" x="0.5" y="0.5" width="451" height="205" rx="8"/>
+  <text class="title" x="24" y="28">GitHub Overview</text>
+  <text class="muted" x="428" y="28" text-anchor="end">Nigel Guven</text>
+  <line class="separator" x1="113" y1="54" x2="113" y2="181"/><line class="separator" x1="214" y1="54" x2="214" y2="181"/><line class="separator" x1="315" y1="54" x2="315" y2="181"/><line class="separator" x1="24" y1="119" x2="428" y2="119"/>
+  <text class="muted" x="24" y="66">Stars</text><text class="value" x="24" y="91">5</text><text class="muted" x="125" y="66">Forks</text><text class="value" x="125" y="91">0</text><text class="muted" x="226" y="66">Contributions</text><text class="value" x="226" y="91">1,984</text><text class="muted" x="327" y="66">Lines Changed</text><text class="value" x="327" y="91">10,362,101</text><text class="muted" x="24" y="133">Views · 14 Days</text><text class="value" x="24" y="158">91</text><text class="muted" x="125" y="133">Repositories</text><text class="value" x="125" y="158">48</text><text class="muted" x="226" y="133">Solo Repos</text><text class="value" x="226" y="158">48</text><text class="muted" x="327" y="133">Shared Repos</text><text class="value" x="327" y="158">0</text>
+</svg>
