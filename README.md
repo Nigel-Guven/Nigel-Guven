@@ -16,11 +16,13 @@ Backend & full-stack software engineer in Dublin focused on C#/.NET, Python, Typ
 
 ---
 
-## Experience
+## Experience & Education 
 
+- **Generation Ireland AWS Restart** — Cloud Support Engineer Programme *(November 2025 – February 2027)*
 - **LetsGetChecked** — Software Developer *(July 2021 – October 2025)*
 - **EShopWorld** — Junior Software Developer *(June 2020 – June 2021)*
 - **Veritas Technologies** — Software Development Intern *(March 2018 – October 2018)*
+- **Dublin City University** — Computer Applications and Software Engineering *(September 2015 – May 2020)*
 
 ---
 
@@ -28,10 +30,10 @@ Backend & full-stack software engineer in Dublin focused on C#/.NET, Python, Typ
 
 | Area | Tools |
 | :--- | :--- |
-| **Languages & Frameworks** | C# / .NET, Python (FastAPI), TypeScript, React, SQL |
-| **Cloud & Infrastructure** | AWS (EC2, S3, Lambda, SQS/SNS, RDS, DynamoDB), Docker, Kubernetes, Terraform |
-| **Data & Messaging** | PostgreSQL, SQL Server, SQLite, Apache Kafka, Redis |
-| **Testing & Observability** | xUnit, Entity Framework Core, OpenTelemetry, Grafana, Splunk |
+| **Languages & Frameworks** | ![C#](https://img.shields.io/badge/-C%23-239120?style=flat&logo=c-sharp&logoColor=white) ![.NET](https://img.shields.io/badge/-.NET-512BD4?style=flat&logo=dotnet&logoColor=white) ![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat&logo=fastapi&logoColor=white) ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?style=flat&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/-React-20232A?style=flat&logo=react&logoColor=61DAFB) ![SQL](https://img.shields.io/badge/-SQL-4479A1?style=flat&logo=microsoft-sql-server&logoColor=white) |
+| **Cloud & Infrastructure** | ![AWS](https://img.shields.io/badge/-AWS-232F3E?style=flat&logo=amazon-aws&logoColor=white) ![EC2](https://img.shields.io/badge/-EC2-FF9900?style=flat&logo=amazon-ec2&logoColor=white) ![S3](https://img.shields.io/badge/-S3-569A31?style=flat&logo=amazon-s3&logoColor=white) ![Lambda](https://img.shields.io/badge/-Lambda-FF9900?style=flat&logo=aws-lambda&logoColor=white) ![SQS](https://img.shields.io/badge/-SQS-FF4F8B?style=flat&logo=amazon-sqs&logoColor=white) ![SNS](https://img.shields.io/badge/-SNS-FF9900?style=flat&logo=amazon-sns&logoColor=white) ![RDS](https://img.shields.io/badge/-RDS-527FFF?style=flat&logo=amazon-rds&logoColor=white) ![DynamoDB](https://img.shields.io/badge/-DynamoDB-4053D6?style=flat&logo=amazondynamodb&logoColor=white) ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/-Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white) ![Terraform](https://img.shields.io/badge/-Terraform-7B42BC?style=flat&logo=terraform&logoColor=white) |
+| **Data & Messaging** | ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-336791?style=flat&logo=postgresql&logoColor=white) ![SQL Server](https://img.shields.io/badge/-SQL%20Server-CC2927?style=flat&logo=microsoft-sql-server&logoColor=white) ![SQLite](https://img.shields.io/badge/-SQLite-003B57?style=flat&logo=sqlite&logoColor=white) ![Apache Kafka](https://img.shields.io/badge/-Apache%20Kafka-231F20?style=flat&logo=apache-kafka&logoColor=white) ![Redis](https://img.shields.io/badge/-Redis-DC382D?style=flat&logo=redis&logoColor=white) |
+| **Testing & Observability** | ![xUnit](https://img.shields.io/badge/-xUnit-141414?style=flat&logo=xunit&logoColor=white) ![Entity Framework Core](https://img.shields.io/badge/-EF%20Core-512BD4?style=flat&logo=dot-net&logoColor=white) ![OpenTelemetry](https://img.shields.io/badge/-OpenTelemetry-000000?style=flat&logo=opentelemetry&logoColor=white) ![Grafana](https://img.shields.io/badge/-Grafana-F46800?style=flat&logo=grafana&logoColor=white) ![Splunk](https://img.shields.io/badge/-Splunk-000000?style=flat&logo=splunk&logoColor=white) |
 
 ---
 
